@@ -3,7 +3,7 @@
 
 import { resource, z } from "../../";
 
-export const iPAddress = /* @__PURE__ */ resource("networking.k8s.io/v1", "IPAddress", {
+export const ipAddress = /* @__PURE__ */ resource("networking.k8s.io/v1", "IPAddress", {
   scope: "Cluster",
   spec: {
     parentRef: z.object({

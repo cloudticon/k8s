@@ -3,7 +3,7 @@
 
 import { resource, z } from "../../";
 
-export const cSIDriver = /* @__PURE__ */ resource("storage.k8s.io/v1", "CSIDriver", {
+export const csiDriver = /* @__PURE__ */ resource("storage.k8s.io/v1", "CSIDriver", {
   scope: "Cluster",
   spec: {
     attachRequired: z.boolean().optional(),
@@ -23,7 +23,7 @@ export const cSIDriver = /* @__PURE__ */ resource("storage.k8s.io/v1", "CSIDrive
   },
 });
 
-export const cSINode = /* @__PURE__ */ resource("storage.k8s.io/v1", "CSINode", {
+export const csiNode = /* @__PURE__ */ resource("storage.k8s.io/v1", "CSINode", {
   scope: "Cluster",
   spec: {
     drivers: z.array(z.object({
@@ -50,7 +50,7 @@ export const cSINode = /* @__PURE__ */ resource("storage.k8s.io/v1", "CSINode", 
   },
 });
 
-export const cSIStorageCapacity = /* @__PURE__ */ resource("storage.k8s.io/v1", "CSIStorageCapacity", {
+export const csiStorageCapacity = /* @__PURE__ */ resource("storage.k8s.io/v1", "CSIStorageCapacity", {
   scope: "Namespaced",
   topLevel: {
     capacity: z.intOrString().optional(),

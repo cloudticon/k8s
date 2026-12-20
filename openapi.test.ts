@@ -136,3 +136,36 @@ describe("toOpenAPI", () => {
     });
   });
 });
+
+describe("toOpenAPI intOrString and unknown", () => {
+  it("intOrString has no type", () => {
+    expect(toOpenAPI(z.intOrString()._def)).toEqual({
+      "x-kubernetes-int-or-string": true,
+    });
+  });
+
+  it("unknown preserves unknown fields", () => {
+    expect(toOpenAPI(z.unknown()._def)).toEqual({
+      type: "object",
+      "x-kubernetes-preserve-unknown-fields": true,
+    });
+  });
+
+  it("object keeps required correct", () => {
+    expect(
+      toOpenAPI(
+        z.object({ a: z.intOrString(), b: z.unknown().optional() })._def,
+      ),
+    ).toEqual({
+      type: "object",
+      properties: {
+        a: { "x-kubernetes-int-or-string": true },
+        b: {
+          type: "object",
+          "x-kubernetes-preserve-unknown-fields": true,
+        },
+      },
+      required: ["a"],
+    });
+  });
+});

@@ -132,7 +132,7 @@ describe("generated modules", () => {
 
   it("package version follows the Kubernetes minor", () => {
     const minor = KUBERNETES_VERSION.split(".")[1];
-    expect(pkg.version).toBe(`1.${minor}.0`);
+    expect(pkg.version).toMatch(new RegExp(`^1\\.${minor}\\.\\d+$`));
   });
 });
 

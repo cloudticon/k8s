@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, expectTypeOf, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, expectTypeOf, it } from "vitest";
 import {
   resource,
   type MetadataArgs,
@@ -393,5 +393,39 @@ describe("resource", () => {
         Record<string, string> | undefined
       >();
     });
+  });
+});
+
+describe("resource schema registration", () => {
+  const g = globalThis as any;
+  afterEach(() => {
+    delete g.__ct_registerSchema;
+  });
+
+  it("registers the schema once per factory with spec and topLevel", () => {
+    const calls: unknown[][] = [];
+    g.__ct_registerSchema = (...a: unknown[]) => calls.push(a);
+    const r = resource("mygroup.io/v1", "Thing", {
+      spec: { size: z.number() },
+      topLevel: { data: z.string() },
+    });
+    expect(calls).toHaveLength(1);
+    expect(calls[0][0]).toBe("mygroup.io/v1");
+    expect(calls[0][1]).toBe("Thing");
+    expect(calls[0][2]).toBe(r.openAPISchema);
+    expect(r.openAPISchema.spec).toBeDefined();
+    expect(r.openAPISchema.topLevel).toBeDefined();
+  });
+
+  it("does not throw without the global hook", () => {
+    expect(() =>
+      resource("mygroup.io/v1", "Thing", { spec: { a: z.string() } }),
+    ).not.toThrow();
+  });
+
+  it("omits topLevel from the schema unless given", () => {
+    const r = resource("mygroup.io/v1", "Thing", { spec: { a: z.string() } });
+    expect("topLevel" in r.openAPISchema).toBe(false);
+    expect(r.openAPISchema.spec).toBeDefined();
   });
 });

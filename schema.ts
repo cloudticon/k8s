@@ -8,6 +8,8 @@ export interface TypeDef {
   additionalProperties?: TypeDef;
   properties?: Record<string, TypeDef>;
   required?: string[];
+  intOrString?: boolean;
+  preserveUnknown?: boolean;
 }
 
 export interface ZType<T = unknown> {
@@ -50,6 +52,10 @@ export const z = {
   string: (): ZType<string> => createType<string>({ type: "string" }),
   number: (): ZType<number> => createType<number>({ type: "integer" }),
   boolean: (): ZType<boolean> => createType<boolean>({ type: "boolean" }),
+  intOrString: (): ZType<number | string> =>
+    createType<number | string>({ type: "string", intOrString: true }),
+  unknown: (): ZType<unknown> =>
+    createType<unknown>({ type: "object", preserveUnknown: true }),
   enum: <const T extends readonly string[]>(values: T): ZType<T[number]> =>
     createType<T[number]>({ type: "string", enum: [...values] }),
   array: <T>(itemType: ZType<T>): ZType<T[]> =>

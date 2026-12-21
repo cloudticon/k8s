@@ -229,3 +229,33 @@ describe("type inference", () => {
     >();
   });
 });
+
+describe("z.intOrString", () => {
+  it("has def and type", () => {
+    expect(z.intOrString()._def).toEqual({ type: "string", intOrString: true });
+    expectTypeOf<Infer<ReturnType<typeof z.intOrString>>>().toEqualTypeOf<
+      number | string
+    >();
+  });
+
+  it("is required in an object unless optional", () => {
+    const o = z.object({ a: z.intOrString(), b: z.intOrString().optional() });
+    expect(o._def.required).toEqual(["a"]);
+    expectTypeOf<Infer<typeof o>>().toEqualTypeOf<{
+      a: number | string;
+      b?: number | string;
+    }>();
+  });
+});
+
+describe("z.unknown", () => {
+  it("has def and type", () => {
+    expect(z.unknown()._def).toEqual({ type: "object", preserveUnknown: true });
+    expectTypeOf<Infer<ReturnType<typeof z.unknown>>>().toEqualTypeOf<unknown>();
+  });
+
+  it("is required in an object unless optional", () => {
+    const o = z.object({ a: z.unknown(), b: z.unknown().optional() });
+    expect(o._def.required).toEqual(["a"]);
+  });
+});

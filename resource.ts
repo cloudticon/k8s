@@ -74,6 +74,7 @@ export interface ResourceFn<
   shortNames?: string[];
   openAPISchema: {
     spec: Record<string, unknown>;
+    topLevel?: Record<string, unknown>;
     status?: Record<string, unknown>;
   };
   _isCtResource: true;
@@ -154,8 +155,17 @@ export function resource<
   fn.shortNames = opts.shortNames;
   fn.openAPISchema = {
     spec: toOpenAPI(z.object(opts.spec ?? {})._def),
+    ...(opts.topLevel
+      ? { topLevel: toOpenAPI(z.object(opts.topLevel)._def) }
+      : {}),
     status: opts.status ? toOpenAPI(z.object(opts.status)._def) : undefined,
   };
+  // ct defines this hook to validate custom resources; older ct has none.
+  (globalThis as any).__ct_registerSchema?.(
+    apiVersionStr,
+    kind,
+    fn.openAPISchema,
+  );
   fn._isCtResource = true;
 
   return fn as ResourceFnFor<TSpec, TTopLevel>;

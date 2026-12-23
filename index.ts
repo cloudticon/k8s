@@ -1,4 +1,13 @@
-export { z, type ZType, type TypeDef, type Infer, type InferShape } from "./schema";
+export {
+  z,
+  checkInput,
+  defineFactory,
+  type ZType,
+  type TypeDef,
+  type Infer,
+  type InferShape,
+  type Factory,
+} from "./schema";
 export { toOpenAPI } from "./openapi";
 export {
   resource,

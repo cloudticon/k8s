@@ -2,7 +2,9 @@
 
 Typed Kubernetes resource factories for [`ct`](https://github.com/cloudticon/ct), the CLI that renders packages written in TypeScript (`main.ct`). The library runs inside `ct`: no Node and no npm packages at runtime.
 
-There is one factory per kind. `master` has the built-in Kubernetes kinds, cert-manager, Istio and Cloudticon resources; the [version tags](#versions) have the built-in Kubernetes kinds only. A call registers the object for rendering and returns it:
+There is one factory per kind. The Kubernetes kinds come from `core/v1`, `apps/v1`, `batch/v1`, `autoscaling/v2`, `networking.k8s.io/v1`, `policy/v1`, `rbac.authorization.k8s.io/v1` and `storage.k8s.io/v1`. `master` also has cert-manager, Istio and Cloudticon resources; the [version tags](#versions) do not. Define any other kind with [`resource`](#custom-resources-resource).
+
+A call registers the object for rendering and returns it:
 
 ```ts
 // main.ct
@@ -35,7 +37,7 @@ Versions are `v1.<minor>.<patch>`: `<minor>` is the Kubernetes minor version and
 | `release-1.37` | v1.37.4 | `v1.37.2` |
 | `release-1.36` | v1.36.8 | `v1.36.2` |
 
-The tags have the built-in Kubernetes kinds only. `master` also has cert-manager, Istio and Cloudticon resources and is not versioned: it changes without a new version.
+The tags have only the Kubernetes kinds listed above. `master` also has cert-manager, Istio and Cloudticon resources and is not versioned: it changes without a new version.
 
 ## Custom resources: `resource`
 

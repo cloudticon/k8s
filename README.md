@@ -37,7 +37,7 @@ Versions are `v1.<minor>.<patch>`: `<minor>` is the Kubernetes minor version and
 | `release-1.37` | v1.37.4 | `v1.37.2` |
 | `release-1.36` | v1.36.8 | `v1.36.2` |
 
-The tags have only the Kubernetes kinds listed above. `master` also has cert-manager, Istio and Cloudticon resources and is not versioned: it changes without a new version.
+The tags have only the Kubernetes kinds listed above. `master` is not versioned: it changes without a new version. It has cert-manager, Istio and Cloudticon resources, but lacks some Kubernetes kinds of the tags, such as `csiDriver` and `controllerRevision`.
 
 ## Custom resources: `resource`
 
